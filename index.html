@@ -4,59 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attico</title>
-<meta name="description" content="Attico. Em breve.">
+<meta name="description" content="Attico, construtora residencial em Belo Horizonte. Você no topo.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='128 222 486 486'%3E%3Crect x='128' y='222' width='486' height='486' rx='90' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M360 259L216 655L369 672L525 646ZM360 259L367 610M216 655L367 610L525 646'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Inter:wght@300;400&display=swap">
 <style>
-  /* Layout: uma única tela preta; o prisma surge sozinho no centro, desliza para a esquerda revelando o nome, e o "Em breve" aparece por último */
+  /* Layout: a página é um prédio. Rolar para baixo é subir andares: térreo (abertura), 1º a 5º andar (seções) e, no fim, o ático (Instagram). Um indicador de elevador acompanha à direita. */
   :root {
     --bg: #000000;
     --fg: #ffffff;
-    --muted: #8a8a8a;
+    --soft: #b9b9b9;
+    --muted: #7a7a7a;
+    --line: #262626;
+    --display: "Jost", "Futura", "Century Gothic", sans-serif;
     --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--body);
-    display: flex;
-    flex-direction: column;
-    padding-block: 32px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(24px, 5vw, 44px);
-  }
-  .logo { width: min(640px, 88vw); max-width: 100%; height: auto; display: block; overflow: visible; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-weight: 300; font-size: 1rem; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+
+  .faixa { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .conteudo { max-width: 1040px; margin: 0 auto; }
+
+  /* Térreo: abertura com a logo */
+  .terreo { min-height: 92svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 40px); padding-block: 48px 32px; position: relative; }
+  .logo { width: min(620px, 86vw); max-width: 100%; height: auto; display: block; overflow: visible; }
   .logo path, .logo circle { fill: none; stroke: var(--fg); stroke-linecap: round; stroke-linejoin: round; }
   .prisma path { stroke-width: 3; }
   .nome path { stroke-width: 2.4; }
   .logo .pingo { fill: var(--fg); stroke: none; }
-  .breve {
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 300;
-    letter-spacing: 0.45em;
-    margin-right: -0.45em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  footer { text-align: center; font-size: 0.75rem; letter-spacing: 0.08em; color: #555; }
+  .slogan { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(1rem, 2.4vw, 1.25rem); letter-spacing: 0.3em; margin-right: -0.3em; text-transform: uppercase; color: var(--soft); text-align: center; }
+  .descer { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .descer span.fio { width: 1px; height: 40px; background: linear-gradient(var(--muted), transparent); }
 
+  /* Andares */
+  .andar { border-top: 1px solid var(--line); padding-block: clamp(72px, 12vw, 140px); }
+  .rotulo { display: flex; align-items: baseline; gap: 14px; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 28px; }
+  .rotulo b { font-family: var(--display); font-weight: 300; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--fg); font-variant-numeric: tabular-nums; }
+  h2 { font-family: var(--display); font-weight: 200; font-size: clamp(2rem, 5.4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 28px; text-wrap: balance; max-width: 18ch; }
+  p { margin: 0; }
+  .texto { max-width: 58ch; color: var(--soft); display: grid; gap: 18px; font-size: 1.05rem; }
+  .duas { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+  .duas > * { min-width: 0; }
+  @media (max-width: 760px) { .duas { grid-template-columns: 1fr; } }
+
+  /* 1º andar: verbete */
+  .verbete { font-family: var(--display); font-weight: 300; color: var(--soft); font-size: 1.05rem; margin-bottom: 22px; }
+  .verbete em { font-style: normal; color: var(--muted); letter-spacing: 0.05em; }
+  .predio { width: 100%; max-width: 340px; height: auto; justify-self: center; }
+  .predio .p { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .predio .topo { fill: none; stroke: var(--fg); stroke-width: 1.6; }
+  .predio text { fill: var(--fg); font-family: var(--body); font-size: 11px; letter-spacing: 0.2em; }
+  .predio text.cinza { fill: var(--muted); }
+
+  /* 3º andar: valores */
+  .valores { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .valores li { padding: 28px 28px 8px 0; display: grid; gap: 10px; align-content: start; }
+  .valores li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+  .valores h3 { font-family: var(--display); font-weight: 300; font-size: 1.5rem; margin: 0; }
+  .valores p { color: var(--soft); font-size: 0.95rem; }
+  .promessa { margin-top: 56px; border: 1px solid var(--fg); padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; align-items: baseline; }
+  .promessa span { font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+  .promessa p { font-family: var(--display); font-weight: 300; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.35; text-wrap: balance; }
+  @media (max-width: 760px) {
+    .valores { grid-template-columns: 1fr; }
+    .valores li, .valores li + li { padding: 24px 0; border-left: 0; }
+    .valores li + li { border-top: 1px solid var(--line); }
+    .promessa { grid-template-columns: 1fr; }
+  }
+
+  /* 4º andar: etapas */
+  .etapas { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .etapas li { padding: 36px 24px 0 0; position: relative; display: grid; gap: 10px; align-content: start; }
+  .etapas li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+  .etapas li::after { content: ""; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); transform: rotate(45deg); }
+  .etapas .n { font-family: var(--display); font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: 0.1em; }
+  .etapas h3 { font-family: var(--display); font-weight: 300; font-size: 1.3rem; margin: 0; }
+  .etapas p { color: var(--soft); font-size: 0.93rem; }
+  @media (max-width: 860px) {
+    .etapas { grid-template-columns: 1fr; }
+    .etapas li { padding: 0 0 36px 32px; }
+    .etapas li::before { top: 0; bottom: 0; left: 4px; right: auto; width: 1px; height: auto; }
+    .etapas li::after { top: 6px; }
+  }
+
+  /* 5º andar: verde */
+  .verde { width: 100%; max-width: 420px; height: auto; justify-self: center; }
+  .verde path, .verde circle, .verde line { fill: none; stroke: var(--fg); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .verde .folha { stroke: var(--soft); }
+
+  /* Ático: Instagram */
+  .atico { text-align: center; }
+  .atico .rotulo { justify-content: center; }
+  .atico h2 { margin-left: auto; margin-right: auto; }
+  .atico .texto { margin: 0 auto; }
+  .insta { display: inline-flex; align-items: center; gap: 14px; margin-top: 40px; padding: 18px 30px; border: 1px solid var(--fg); text-decoration: none; font-family: var(--display); font-weight: 300; font-size: 1.1rem; letter-spacing: 0.06em; transition: background .3s, color .3s; }
+  .insta svg { width: 22px; height: 22px; }
+  .insta svg * { fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .insta:hover { background: var(--fg); color: var(--bg); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--muted); }
+  footer .conteudo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  /* Indicador de elevador */
+  .elevador { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column-reverse; gap: 12px; z-index: 5; list-style: none; margin: 0; padding: 0; }
+  .elevador a { display: block; font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; text-align: right; transition: color .3s; font-variant-numeric: tabular-nums; }
+  .elevador a.atual { color: var(--fg); }
+  .elevador a.atual::before { content: "— "; }
+  @media (max-width: 1180px) { .elevador { display: none; } }
+
+  /* Animações */
   @media (prefers-reduced-motion: no-preference) {
-    /* 1. o prisma se desenha, já centralizado na tela */
     .prisma { transform: translateX(283px); animation: deslizar 1.3s 2s cubic-bezier(.65,0,.35,1) forwards; }
     .prisma path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenhar 0.9s ease-in-out forwards; }
     .prisma path:nth-child(2) { animation-delay: 0.15s; }
@@ -65,20 +128,37 @@
     .prisma path:nth-child(5) { animation-delay: 0.75s; }
     .prisma path:nth-child(6) { animation-delay: 0.9s; }
     .prisma path:nth-child(7) { animation-delay: 1.05s; }
-    /* 2. o nome abre da esquerda para a direita enquanto o prisma vai para o lugar */
     .cortina { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; animation: abrir 1.2s 2.7s cubic-bezier(.65,0,.35,1) forwards; }
-    /* 3. "Em breve" aparece por último */
-    .breve, footer { opacity: 0; animation: surgir 1.2s 4s ease-out forwards; }
-    footer { animation-delay: 4.4s; }
+    .slogan, .descer { opacity: 0; animation: surgir 1.2s 4s ease-out forwards; }
+    .descer { animation-delay: 4.6s; }
     @keyframes desenhar { to { stroke-dashoffset: 0; } }
     @keyframes deslizar { to { transform: translateX(0); } }
     @keyframes abrir { to { transform: scaleX(1); } }
-    @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ao rolar: blocos sobem de leve e os desenhos se traçam */
+    .js .revela { transform: translateY(28px); opacity: 0.25; transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity 1s ease; }
+    .js .revela.visivel { transform: none; opacity: 1; }
+    .js .traco [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .js .traco.visivel [pathLength] { animation: desenhar 1.8s ease-in-out forwards; }
+    .js .traco.visivel [pathLength]:nth-of-type(2n) { animation-delay: .15s; }
+    .js .traco.visivel [pathLength]:nth-of-type(3n) { animation-delay: .3s; }
+    .js .traco.visivel .topo { animation-delay: .9s; }
   }
 </style>
 </head>
 <body>
-  <main>
+  <ol class="elevador" aria-label="Andares">
+    <li><a href="#terreo" data-alvo="terreo">T</a></li>
+    <li><a href="#nome" data-alvo="nome">1</a></li>
+    <li><a href="#sobre" data-alvo="sobre">2</a></li>
+    <li><a href="#valores" data-alvo="valores">3</a></li>
+    <li><a href="#processo" data-alvo="processo">4</a></li>
+    <li><a href="#verde" data-alvo="verde">5</a></li>
+    <li><a href="#atico" data-alvo="atico">Ático</a></li>
+  </ol>
+
+  <header class="terreo faixa" id="terreo">
     <svg class="logo" viewBox="180 215 945 500" role="img" aria-labelledby="logo-titulo">
       <title id="logo-titulo">Attico</title>
       <defs>
@@ -103,8 +183,147 @@
         <path pathLength="1" d="M367 628 L545 670"/>
       </g>
     </svg>
-    <p class="breve">Em breve</p>
+    <p class="slogan">Você no topo</p>
+    <a class="descer" href="#nome">Subir<span class="fio"></span></a>
+  </header>
+
+  <main>
+    <section class="andar faixa" id="nome">
+      <div class="conteudo duas">
+        <div class="revela">
+          <p class="rotulo"><b>1º</b> andar · O nome</p>
+          <h2>O ponto mais alto do edifício</h2>
+          <p class="verbete">át·i·co <em>(it. attico)</em>: o último andar de uma edificação.</p>
+          <div class="texto">
+            <p>Attico se escreve com dois T, como em italiano, e se fala como em português. É o andar que fica acima de todos os outros, onde a vista é mais ampla.</p>
+            <p>É daí que vem a nossa ideia de construir: levar quem mora em um projeto nosso ao topo. Attico, você no topo.</p>
+          </div>
+        </div>
+        <svg class="predio traco" viewBox="0 0 280 300" aria-hidden="true">
+          <path class="p" pathLength="1" d="M40 290 V90 H200 V290"/>
+          <path class="p" pathLength="1" d="M40 250 H200"/>
+          <path class="p" pathLength="1" d="M40 210 H200"/>
+          <path class="p" pathLength="1" d="M40 170 H200"/>
+          <path class="p" pathLength="1" d="M40 130 H200"/>
+          <path class="p" pathLength="1" d="M20 290 H220"/>
+          <path class="topo" pathLength="1" d="M40 90 L120 30 L200 90"/>
+          <path class="topo" pathLength="1" d="M120 30 V90"/>
+          <text x="214" y="64" class="">ÁTICO</text>
+          <text x="214" y="276" class="cinza">T</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="andar faixa" id="sobre">
+      <div class="conteudo revela">
+        <p class="rotulo"><b>2º</b> andar · Quem somos</p>
+        <h2>Uma construtora nascida em Belo Horizonte</h2>
+        <div class="texto">
+          <p>A Attico é uma construtora residencial fundada por um engenheiro civil da UFMG, que desde o início da faculdade trabalha em obras residenciais de alto padrão em Belo Horizonte.</p>
+          <p>São quase três anos de canteiro, acompanhando de perto como se constrói bem: do projeto ao acabamento. A Attico nasce para levar essa experiência adiante e deixar, na cidade, uma marca feita de bons edifícios.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="andar faixa" id="valores">
+      <div class="conteudo">
+        <div class="revela">
+          <p class="rotulo"><b>3º</b> andar · No que acreditamos</p>
+          <h2>Três pilares e uma promessa</h2>
+        </div>
+        <ul class="valores revela">
+          <li><h3>Sofisticação</h3><p>Cuidado com cada detalhe, do desenho dos espaços ao último acabamento.</p></li>
+          <li><h3>Inovação</h3><p>Novas técnicas e novas formas de morar, sempre que fizerem a casa melhor.</p></li>
+          <li><h3>Solidez</h3><p>Engenharia bem feita, para edifícios que atravessam gerações.</p></li>
+        </ul>
+        <div class="promessa revela">
+          <span>Nossa promessa</span>
+          <p>Transparência no negócio como um todo. Você sabe o que está acontecendo com o seu projeto em cada etapa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="andar faixa" id="processo">
+      <div class="conteudo">
+        <div class="revela">
+          <p class="rotulo"><b>4º</b> andar · Como trabalhamos</p>
+          <h2>Do terreno à entrega das chaves</h2>
+        </div>
+        <ol class="etapas revela">
+          <li><span class="n">01</span><h3>Terreno</h3><p>Estudo do lugar e do que ele permite construir.</p></li>
+          <li><span class="n">02</span><h3>Projeto</h3><p>Arquitetura e paisagismo pensados juntos desde o primeiro traço.</p></li>
+          <li><span class="n">03</span><h3>Obra</h3><p>Execução acompanhada de perto pela engenharia, com informação clara a cada fase.</p></li>
+          <li><span class="n">04</span><h3>Entrega</h3><p>O edifício pronto para ser vivido, e a Attico por perto depois dela.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="andar faixa" id="verde">
+      <div class="conteudo duas">
+        <div class="revela">
+          <p class="rotulo"><b>5º</b> andar · O que buscamos</p>
+          <h2>Arquitetura que respira com o verde</h2>
+          <div class="texto">
+            <p>Acreditamos em edifícios onde o paisagismo faz parte da arquitetura, não um detalhe que se acrescenta no fim. Jardins, varandas com plantas e áreas comuns que trazem a natureza para perto.</p>
+            <p>Começamos em Belo Horizonte, com o olhar voltado para o alto padrão.</p>
+          </div>
+        </div>
+        <svg class="verde traco" viewBox="0 0 320 300" aria-hidden="true">
+          <path pathLength="1" d="M70 290 V60 H250 V290"/>
+          <path pathLength="1" d="M70 120 H250 M70 180 H250 M70 240 H250"/>
+          <path class="folha" pathLength="1" d="M90 120 q8 -22 16 0 q8 -18 16 0 q8 -24 16 0"/>
+          <path class="folha" pathLength="1" d="M180 180 q8 -20 16 0 q8 -26 16 0 q8 -18 16 0"/>
+          <path class="folha" pathLength="1" d="M100 240 q8 -18 16 0 q8 -24 16 0"/>
+          <path class="folha" pathLength="1" d="M90 60 q10 -30 20 0 q10 -38 20 0 q10 -26 20 0 q10 -34 20 0"/>
+          <path class="folha" pathLength="1" d="M30 290 V230 M30 230 C10 230 10 196 30 190 C50 196 50 230 30 230"/>
+          <path class="folha" pathLength="1" d="M290 290 V220 M290 220 C266 220 266 178 290 170 C314 178 314 220 290 220"/>
+          <path pathLength="1" d="M10 290 H310"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="andar faixa atico" id="atico">
+      <div class="conteudo revela">
+        <p class="rotulo"><b>Ático</b> · Cobertura</p>
+        <h2>Você no topo</h2>
+        <div class="texto">
+          <p>A Attico está começando. Acompanhe os primeiros passos, os bastidores e os próximos projetos no Instagram.</p>
+        </div>
+        <a class="insta" href="https://instagram.com/construtora.attico" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6"/></svg>
+          @construtora.attico
+        </a>
+      </div>
+    </section>
   </main>
-  <footer>attico.com.br</footer>
+
+  <footer class="faixa">
+    <div class="conteudo">
+      <span>Attico · Construtora · Belo Horizonte, MG</span>
+      <span>attico.com.br</span>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    var alvos = document.querySelectorAll('.revela, .traco');
+    if (!('IntersectionObserver' in window)) { alvos.forEach(function (el) { el.classList.add('visivel'); }); return; }
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    alvos.forEach(function (el) { io.observe(el); });
+
+    var links = document.querySelectorAll('.elevador a');
+    var secoes = Array.prototype.map.call(links, function (a) { return document.getElementById(a.dataset.alvo); });
+    function andarAtual() {
+      var meio = window.innerHeight * 0.45, atual = 0;
+      secoes.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= meio) atual = i; });
+      links.forEach(function (a, i) { a.classList.toggle('atual', i === atual); });
+    }
+    window.addEventListener('scroll', andarAtual, { passive: true });
+    andarAtual();
+  })();
+</script>
 </body>
 </html>
