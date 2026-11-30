@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attico</title>
+<meta name="description" content="Attico. Em breve.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300&display=swap">
+<style>
+  /* Layout: uma única tela preta; o prisma surge sozinho no centro, desliza para a esquerda revelando o nome, e o "Em breve" aparece por último */
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --muted: #8a8a8a;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    display: flex;
+    flex-direction: column;
+    padding-block: 32px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 44px);
+  }
+  .logo { width: min(640px, 88vw); max-width: 100%; height: auto; display: block; overflow: visible; }
+  .logo path, .logo circle { fill: none; stroke: var(--fg); stroke-linecap: round; stroke-linejoin: round; }
+  .prisma path { stroke-width: 3; }
+  .nome path { stroke-width: 2.4; }
+  .logo .pingo { fill: var(--fg); stroke: none; }
+  .breve {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    margin-right: -0.45em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  footer { text-align: center; font-size: 0.75rem; letter-spacing: 0.08em; color: #555; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. o prisma se desenha, já centralizado na tela */
+    .prisma { transform: translateX(283px); animation: deslizar 1.3s 2s cubic-bezier(.65,0,.35,1) forwards; }
+    .prisma path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenhar 0.9s ease-in-out forwards; }
+    .prisma path:nth-child(2) { animation-delay: 0.15s; }
+    .prisma path:nth-child(3) { animation-delay: 0.3s; }
+    .prisma path:nth-child(4) { animation-delay: 0.6s; }
+    .prisma path:nth-child(5) { animation-delay: 0.75s; }
+    .prisma path:nth-child(6) { animation-delay: 0.9s; }
+    .prisma path:nth-child(7) { animation-delay: 1.05s; }
+    /* 2. o nome abre da esquerda para a direita enquanto o prisma vai para o lugar */
+    .cortina { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; animation: abrir 1.2s 2.7s cubic-bezier(.65,0,.35,1) forwards; }
+    /* 3. "Em breve" aparece por último */
+    .breve, footer { opacity: 0; animation: surgir 1.2s 4s ease-out forwards; }
+    footer { animation-delay: 4.4s; }
+    @keyframes desenhar { to { stroke-dashoffset: 0; } }
+    @keyframes deslizar { to { transform: translateX(0); } }
+    @keyframes abrir { to { transform: scaleX(1); } }
+    @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <svg class="logo" viewBox="180 215 945 500" role="img" aria-labelledby="logo-titulo">
+      <title id="logo-titulo">Attico</title>
+      <defs>
+        <clipPath id="revelar"><rect class="cortina" x="530" y="380" width="600" height="200"/></clipPath>
+      </defs>
+      <g class="nome" clip-path="url(#revelar)">
+        <path d="M548 492 L705 445"/>
+        <path d="M577 474 V552 H650"/>
+        <path d="M667 447 V552 H740"/>
+        <path d="M757 432 V552 H815"/>
+        <circle class="pingo" cx="756" cy="404" r="5"/>
+        <path d="M943 452 A62 62 0 1 0 943 530"/>
+        <path d="M980 490 A63 63 0 1 0 1106 490 A63 63 0 1 0 980 490"/>
+      </g>
+      <g class="prisma">
+        <path pathLength="1" d="M360 229 L196 680"/>
+        <path pathLength="1" d="M360 229 L545 670"/>
+        <path pathLength="1" d="M360 229 L367 628"/>
+        <path pathLength="1" d="M196 680 L369 699"/>
+        <path pathLength="1" d="M369 699 L545 670"/>
+        <path pathLength="1" d="M196 680 L367 628"/>
+        <path pathLength="1" d="M367 628 L545 670"/>
+      </g>
+    </svg>
+    <p class="breve">Em breve</p>
+  </main>
+  <footer>attico.com.br</footer>
+</body>
+</html>
