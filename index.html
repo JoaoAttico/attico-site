@@ -6,21 +6,24 @@
 <title>Attico</title>
 <meta name="description" content="Attico, construtora residencial em Belo Horizonte. Você no topo.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='128 222 486 486'%3E%3Crect x='128' y='222' width='486' height='486' rx='90' fill='%23000'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M360 259L216 655L369 672L525 646ZM360 259L367 610M216 655L367 610L525 646'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='128 222 486 486'%3E%3Crect x='128' y='222' width='486' height='486' rx='90' fill='%23F4EFE6'/%3E%3Cg fill='none' stroke='%231C1A17' stroke-width='22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M360 259L216 655L369 672L525 646ZM360 259L367 610M216 655L367 610L525 646'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Inter:wght@300;400&display=swap">
 <style>
   /* Layout: abertura com a logo, três seções curtas (nome, quem somos, valores) e o Instagram no fim. */
   :root {
-    --bg: #000000;
-    --fg: #ffffff;
-    --soft: #b9b9b9;
-    --muted: #7a7a7a;
-    --line: #262626;
+    /* Paleta marfim: fundo bege claro, texto quase preto, detalhe em bronze discreto */
+    --bg: #F4EFE6;
+    --fg: #1C1A17;
+    --soft: #4D4740;
+    --muted: #8A8174;
+    --line: #DED5C6;
+    --bronze: #8B7355;
     --display: "Jost", "Futura", "Century Gothic", sans-serif;
     --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -39,13 +42,13 @@
   .nome path { stroke-width: 2.4; }
   .logo .pingo { fill: var(--fg); stroke: none; }
   .marca { display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 5vw, 40px); width: 100%; will-change: transform, opacity; }
-  .slogan { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(1rem, 2.4vw, 1.25rem); letter-spacing: 0.3em; margin-right: -0.3em; text-transform: uppercase; color: var(--soft); text-align: center; }
+  .slogan { margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(1rem, 2.4vw, 1.25rem); letter-spacing: 0.3em; margin-right: -0.3em; text-transform: uppercase; color: var(--bronze); text-align: center; }
   .descer { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
   .descer span.fio { width: 1px; height: 40px; background: linear-gradient(var(--muted), transparent); }
 
   /* Seções */
   .secao { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-block: clamp(72px, 12vw, 140px); }
-  .rotulo { display: flex; align-items: baseline; gap: 14px; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 0 0 28px; }
+  .rotulo { display: flex; align-items: baseline; gap: 14px; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bronze); margin: 0 0 28px; }
     h2 { font-family: var(--display); font-weight: 200; font-size: clamp(2rem, 5.4vw, 3.6rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 28px; text-wrap: balance; max-width: 18ch; }
   p { margin: 0; }
   .texto { max-width: 58ch; color: var(--soft); display: grid; gap: 18px; font-size: 1.05rem; }
